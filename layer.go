@@ -28,7 +28,7 @@ func (l *Layer) ConnectTo(next *Layer, using DendronFactory) (err error) {
 
 func NewLayer(size int) *Layer {
 	neurons := make([]*Neuron, size)
-	for i := 0; i < size; i++ {
+	for i := range size {
 		neurons[i] = &Neuron{}
 	}
 

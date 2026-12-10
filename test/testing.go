@@ -7,9 +7,9 @@ import (
 )
 
 func dumpImage(image *mnist.Image) {
-	for i := 0; i < 28; i++ {
+	for i := range 28 {
 		line := [28]byte{}
-		for j := 0; j < 28; j++ {
+		for j := range 28 {
 			if image[i*28+j] > 127 {
 				line[j] = '*'
 			} else {

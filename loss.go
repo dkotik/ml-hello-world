@@ -15,7 +15,7 @@ func (nn *NeuralNetwork) LinearLoss(values ...float64) (Loss, error) {
 	}
 
 	return func() (score float64) {
-		for i := 0; i < len(values); i++ {
+		for i := range len(values) {
 			score += math.Abs(values[i] - lastLayer.Neurons[i].Activation)
 		}
 		return score
@@ -45,7 +45,7 @@ func (nn *NeuralNetwork) LinearLearning(values ...float64) DeviancyMeasure {
 	}
 
 	return func() (score float64) {
-		for i := 0; i < len(values); i++ {
+		for i := range len(values) {
 			score += math.Abs(values[i] - lastLayer.Neurons[i].Activation)
 		}
 		return score

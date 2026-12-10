@@ -1,9 +1,6 @@
 package neuralnetwork
 
-import (
-	"math/rand"
-	"time"
-)
+import "math/rand/v2"
 
 type Dendron struct {
 	Weight float64
@@ -22,7 +19,7 @@ func NewIdenticalDendronFactory(weight float64) DendronFactory {
 }
 
 func NewPseudoRandomDendronFactory(factor float64) DendronFactory {
-	rand.Seed(time.Now().UnixNano())
+
 	return func(n *Neuron) (*Dendron, error) {
 		return &Dendron{
 			Weight: rand.Float64() * factor,
