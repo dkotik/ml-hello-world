@@ -15,7 +15,7 @@ type FromDerivative struct {
 }
 
 // FindMinimum finds a value that returns the minimum [neuralnetwork.Loss].
-func (d *FromDerivative) FindMinimum(x1 float64, f neuralnetwork.Loss) float64 {
+func (d *FromDerivative) FindMinimum(x1 float64, f neuralnetwork.ParameterizedLoss) float64 {
 	var (
 		x2, y1, y2                 float64
 		derivative, lastDerivative float64

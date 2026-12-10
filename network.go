@@ -96,7 +96,7 @@ func (nn *NeuralNetwork) Activate(r io.Reader) (err error) {
 
 func New(withOptions ...Option) (*NeuralNetwork, error) {
 	setupOptions := &options{}
-	for _, option := range append(withOptions, WithDefaultOptions()) {
+	for _, option := range append(append([]Option(nil), withOptions...), WithDefaultOptions()) {
 		if err := option(setupOptions); err != nil {
 			return nil, fmt.Errorf("failed to setup a neural network: %w", err)
 		}
@@ -117,4 +117,47 @@ func New(withOptions ...Option) (*NeuralNetwork, error) {
 	}
 
 	return network, nil
+}
+
+// NewWithoutLearning creates a network with every connection weight set to 1.
+func NewWithoutLearning(layerSizes ...int) (*NeuralNetwork, error) {
+	sizes := make([]uint16, len(layerSizes))
+	for i, size := range layerSizes {
+		if size <= 0 || size > int(^uint16(0)) {
+			return nil, fmt.Errorf("invalid size %d for layer %d", size, i+1)
+		}
+		sizes[i] = uint16(size)
+	}
+	return New(
+		WithLayers(sizes...),
+		WithDendronFactory(NewIdenticalDendronFactory(1)),
+	)
+}
+
+// Dump writes the network's connection weights in layer/neuron order.
+func (nn *NeuralNetwork) Dump(w io.Writer) error {
+	for _, layer := range nn.Layers {
+		for _, neuron := range layer.Neurons {
+			for _, dendron := range neuron.Inbound {
+				if err := EncodeFloat64(w, dendron.Weight); err != nil {
+					return fmt.Errorf("could not dump neural network weights: %w", err)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+// LoadWeights reads connection weights in the same order used by Dump.
+func (nn *NeuralNetwork) LoadWeights(r io.Reader) error {
+	for _, layer := range nn.Layers {
+		for _, neuron := range layer.Neurons {
+			for _, dendron := range neuron.Inbound {
+				if err := DecodeFloat64(&dendron.Weight, r); err != nil {
+					return fmt.Errorf("could not load neural network weights: %w", err)
+				}
+			}
+		}
+	}
+	return nil
 }

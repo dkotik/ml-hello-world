@@ -11,17 +11,22 @@ func (s *Snapshot) NeuralNetwork() (*neuralnetwork.NeuralNetwork, error) {
 	}
 
 	processedDendrons := 0
-	return &neuralnetwork.New(
+	nn, err := neuralnetwork.New(
 		neuralnetwork.WithLayers(s.Layers...),
 		neuralnetwork.WithDendronFactory(
 			func(n *neuralnetwork.Neuron) (*neuralnetwork.Dendron, error) {
 				d := &neuralnetwork.Dendron{
-					Weight: s.Weights[d],
+					Weight: s.Weights[processedDendrons],
 					Neuron: n,
 				}
 				processedDendrons++
 				return d, nil
 			},
 		),
-	), nil
+	)
+	if err != nil {
+		return nil, err
+	}
+	nn.LearnedSamplesCount = int(s.LearnedExamples)
+	return nn, nil
 }

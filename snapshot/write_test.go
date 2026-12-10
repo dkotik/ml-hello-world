@@ -2,6 +2,7 @@ package snapshot
 
 import (
 	"bytes"
+	"reflect"
 	"testing"
 
 	neuralnetwork "github.com/dkotik/ml-hellow-world"
@@ -29,5 +30,19 @@ func TestWrite(t *testing.T) {
 		t.Fatal("cannot read:", err)
 	}
 
-	t.Fatal("should compare s1 to s2", s1, s2)
+	if !reflect.DeepEqual(s1, s2) {
+		t.Fatalf("snapshot round trip did not preserve data:\nwant: %#v\n got: %#v", s1, s2)
+	}
+
+	restored, err := s2.NeuralNetwork()
+	if err != nil {
+		t.Fatalf("cannot restore network: %v", err)
+	}
+	s3, err := New(restored)
+	if err != nil {
+		t.Fatalf("cannot snapshot restored network: %v", err)
+	}
+	if !reflect.DeepEqual(s1, s3) {
+		t.Fatalf("network round trip did not preserve data:\nwant: %#v\n got: %#v", s1, s3)
+	}
 }

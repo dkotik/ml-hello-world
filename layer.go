@@ -1,6 +1,9 @@
 package neuralnetwork
 
-import "fmt"
+import (
+	"errors"
+	"fmt"
+)
 
 type Layer struct {
 	Neurons []*Neuron
@@ -32,4 +35,21 @@ func NewLayer(size int) *Layer {
 	return &Layer{
 		Neurons: neurons,
 	}
+}
+
+func (l *Layer) MarshalJSON() ([]byte, error) {
+	// TODO: implement.
+	// return json.Marshal(&struct{
+	// 	FooStatus string `json:"fooStatus"`
+	// 	*Foo
+	// }{
+	// 	FooStatus: f.FooStatus.String(),
+	// 	Foo:       f,
+	// })
+	return nil, errors.New("unimplemented")
+}
+
+func (l *Layer) UnmarshalJSON(data []byte) error {
+	// TODO: implement.
+	return errors.New("unimplemented")
 }

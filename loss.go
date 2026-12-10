@@ -6,9 +6,12 @@ import (
 )
 
 func (nn *NeuralNetwork) LinearLoss(values ...float64) (Loss, error) {
+	if nn == nil || len(nn.Layers) == 0 {
+		return nil, errors.New("linear learning requires a neural network with at least one layer")
+	}
 	lastLayer := nn.Layers[len(nn.Layers)-1]
 	if len(lastLayer.Neurons) != len(values) {
-		return errors.New("linear learning requires the same number of values as the number of neurons in the last layer of the neural network")
+		return nil, errors.New("linear learning requires the same number of values as the number of neurons in the last layer of the neural network")
 	}
 
 	return func() (score float64) {

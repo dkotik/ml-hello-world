@@ -36,8 +36,11 @@ func (n *Neuron) Activate() {
 }
 
 func (n *Neuron) Propagate() {
+	if n.NextLayer == nil {
+		return
+	}
 	for _, outboundNeuron := range n.NextLayer.Neurons {
 		outboundNeuron.Activate()
-		n.Propagate()
+		outboundNeuron.Propagate()
 	}
 }

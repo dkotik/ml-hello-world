@@ -52,9 +52,12 @@ func NewFromFile(digit uint8, p string) (*DigitParser, error) {
 		return nil, fmt.Errorf("cannot load data from %s: %w", p, err)
 	}
 	defer handle.Close()
-	model, err := nn.New(handle, 28*28, 32, 16, 2)
+	model, err := nn.NewWithoutLearning(28*28, 32, 16, 2)
 	if err != nil {
 		return nil, err
+	}
+	if err = model.LoadWeights(handle); err != nil {
+		return nil, fmt.Errorf("cannot load model weights: %w", err)
 	}
 	return NewFromModel(digit, model)
 }

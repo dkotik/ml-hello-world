@@ -2,7 +2,7 @@ package minimum
 
 import (
 	"fmt"
-	"log"
+
 	"math"
 
 	neuralnetwork "github.com/dkotik/ml-hellow-world"
@@ -27,7 +27,7 @@ type linear struct {
 }
 
 // FindMinimum finds a value that returns the minimum [neuralnetwork.Loss].
-func (d *linear) FindMinimum(x1 float64, f neuralnetwork.Loss) (best float64) {
+func (d *linear) FindMinimum(x1 float64, f neuralnetwork.ParameterizedLoss) (best float64) {
 	var (
 		step       = d.step
 		x2, y1, y2 float64
@@ -70,6 +70,5 @@ func (d *linear) FindMinimum(x1 float64, f neuralnetwork.Loss) (best float64) {
 	}
 
 	d.step = step
-	log.Printf("found %.6f value after %d attempts", x2, i)
 	return best
 }

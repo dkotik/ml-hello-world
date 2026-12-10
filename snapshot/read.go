@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"io"
 	"os"
+
+	neuralnetwork "github.com/dkotik/ml-hellow-world"
 )
 
 // FromReader builds a valid snapshot from an [io.Reader].
@@ -27,4 +29,8 @@ func FromFile(p string) (*Snapshot, error) {
 	}
 	defer handle.Close()
 	return FromReader(handle)
+}
+
+func (s *Snapshot) Load() (*neuralnetwork.NeuralNetwork, error) {
+	return s.NeuralNetwork()
 }

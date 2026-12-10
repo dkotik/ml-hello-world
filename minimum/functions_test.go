@@ -12,7 +12,7 @@ func closeEnoughTo(delta, x1, x2 float64) bool {
 
 var testCases = []*struct {
 	Name            string
-	Function        neuralnetwork.Loss
+	Function        neuralnetwork.ParameterizedLoss
 	ExpectedMinimum float64
 }{
 	{

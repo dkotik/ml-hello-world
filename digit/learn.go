@@ -3,14 +3,24 @@ package digit
 import (
 	"fmt"
 	"os"
+
+	"github.com/dkotik/ml-hellow-world/minimum"
 )
 
 func (d *DigitParser) Learn(digit uint8) {
+	target := []float64{1, 0}
 	if d.target == digit {
-		d.model.LearnFrom(d.model.LinearLearning(0.0, 1.0))
-	} else {
-		d.model.LearnFrom(d.model.LinearLearning(1.0, 0.0))
+		target = []float64{0, 1}
 	}
+	loss, err := d.model.LinearLoss(target...)
+	if err != nil {
+		panic(err)
+	}
+	finder, err := minimum.NewLinear()
+	if err != nil {
+		panic(err)
+	}
+	d.model.Learn(loss, finder)
 }
 
 func (d *DigitParser) Dump(p string) error {

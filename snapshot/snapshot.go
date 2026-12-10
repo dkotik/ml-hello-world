@@ -8,13 +8,19 @@ import (
 )
 
 func New(from *neuralnetwork.NeuralNetwork) (*Snapshot, error) {
-	l := len(from.Layers)
+	if from == nil {
+		return nil, errors.New("cannot create a snapshot from a <nil> neural network")
+	}
 	s := &Snapshot{
-		Layers:  make([]uint16, l),
-		Weights: make([]float64, 0, l*1024),
+		LearnedExamples: uint16(from.LearnedSamplesCount),
+		Layers:          make([]uint16, len(from.Layers)),
 	}
 
-	for _, layer := range from.Layers {
+	for i, layer := range from.Layers {
+		if len(layer.Neurons) > int(^uint16(0)) {
+			return nil, fmt.Errorf("network layer %d is too large to snapshot", i+1)
+		}
+		s.Layers[i] = uint16(len(layer.Neurons))
 		for _, neuron := range layer.Neurons {
 			for _, dendron := range neuron.Inbound {
 				s.Weights = append(s.Weights, dendron.Weight)
@@ -48,6 +54,7 @@ func (s *Snapshot) Validate() error {
 			return fmt.Errorf("network layer %d contains no Neurons", i+1)
 		}
 		totalDendrons += neuronsInPreviousLayer * int(neuronsInLayer)
+		neuronsInPreviousLayer = int(neuronsInLayer)
 	}
 
 	if totalDendrons != len(s.Weights) {

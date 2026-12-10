@@ -20,6 +20,9 @@ func New(withOptions ...Option) (*Detector, error) {
 		withOptions,
 		WithDefaultOptions(),
 		func(o *options) error {
+			if o.NeuralNetwork == nil || len(o.NeuralNetwork.Layers) < 2 {
+				return fmt.Errorf("a neural network with at least two layers is required")
+			}
 			neuronCount := len(o.NeuralNetwork.Layers[len(o.NeuralNetwork.Layers)-1].Neurons)
 			digitCount := len(o.Digits)
 			if neuronCount != digitCount {

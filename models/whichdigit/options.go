@@ -70,7 +70,7 @@ func WithNeuralNetwork(nn *neuralnetwork.NeuralNetwork) Option {
 	}
 }
 
-func WithNeuralNetworkFile(p string) Option {
+func WithSnapshotFile(p string) Option {
 	return func(o *options) error {
 		snapshot, err := snapshot.FromFile(p)
 		if err != nil {
